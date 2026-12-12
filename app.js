@@ -83,7 +83,7 @@ window.showHDPlan = (mode, room) => {
       stage = STAGES[next],
       task = stage.tasks.find((t) => !db.tasks[t.id]),
       pct = Math.round((100 * done) / stageCount);
-    return `<section class="hero" style="background-image:url('${assetURL('living-cover.webp')}')"><div class="hero-shade"></div><div class="hero-copy"><div class="hero-kicker"><i></i> YANGHU PARAGON</div><h1>洋湖央玺</h1><div class="hero-meta">Lucien 和拯的家 <i></i> 139 m²</div></div><div class="hero-foot"><span>客厅 · 皮沙发与绿植</span><button class="glass" data-tour="living">${ic('pano', 19)} 客厅全景 <b>360°</b></button></div></section>
+    return `<section class="hero" style="background-image:url('${assetURL('living-cover.webp')}')"><div class="hero-shade"></div><div class="hero-copy"><div class="hero-kicker"><i></i> YANGHU PARAGON</div><h1>洋湖央玺</h1><div class="hero-meta">Lucien 和拯的家 <i></i> 139 m²</div></div><div class="hero-foot"><span>客厅 · 暖白晚景</span><button class="glass" data-tour="living">${ic('pano', 19)} 客厅全景 <b>360°</b></button></div></section>
 <div class="section-heading"><h2>装修总览</h2><span class="en">PROJECT OVERVIEW</span></div>
 <div class="dash-grid"><article class="panel next-panel"><div class="panel-title"><span class="tile-icon">${ic('steps')}</span><h3>装修进度</h3><button class="link-btn" data-page="steps">全部流程 ${ic('chev', 14)}</button></div><div class="stage-line"><h2>${task ? stage.name : '已完成入住清单'}</h2><div class="stage-count">${pct}<small>%</small></div></div>${bar(pct)}<div class="pair micro"><span>已完成 ${done} / ${stageCount} 项</span><span>共 ${STAGES.length} 个阶段</span></div><div class="next-task"><span class="task-symbol">${ic(task ? 'note' : 'check', 18)}</span><div><small>${task ? '下一件事' : '流程已完成'}</small><b>${task ? task.title : '随时回看验收与保修记录'}</b></div><button class="icon-btn" data-page="steps" aria-label="查看当前任务">${ic('chev', 16)}</button></div></article>
 <article class="panel balance"><div class="panel-title"><span class="tile-icon">${ic('budget')}</span><h3>全屋预算</h3><button class="link-btn" data-page="budget">查看账本 ${ic('chev', 14)}</button></div><div class="balance-amount">${yuan(db.cap)}</div><div class="pair micro"><span>已支出 <strong>${yuan(paid)}</strong></span><span>${db.cap - paid >= 0 ? '可用' : '超出'} <strong>${yuan(Math.abs(db.cap - paid))}</strong></span></div>${bar((paid / db.cap) * 100)}<button class="record-btn" data-act="record">${ic('plus', 16)} 记一笔支出</button></article></div>
@@ -124,13 +124,17 @@ window.showHDPlan = (mode, room) => {
         ROOMS.map((r) => [r.id, r.name]),
         currentRoom,
       )}</select></label><p class="fine">墙线与窗位依据完整户型图描绘，可切换原图逐处对照。全景展示装修设计方案，净尺寸、窗台和顶高以现场复尺为准。</p></article><article class="panel room-panel" id="room-details">${roomDetails()}</article></div>
-<section class="material-section"><div class="section-heading"><h2>全屋材质</h2><span class="en">MATERIAL PALETTE</span></div><div class="swatches">${[
+<section class="material-section"><div class="section-heading"><h2>材料与软装</h2><span class="en">MATERIAL PALETTE</span></div><div class="swatches">${[
         ['wall', '奶白乳胶漆'],
         ['tile', '暖灰柔光砖'],
         ['wood', '局部木饰面'],
-        ['leather', '奶咖色皮革'],
+        ['leather', '烟草色皮革'],
+        ['sheer', '暖灰亚麻帘'],
+        ['mohair', '梅子色腰枕'],
+        ['throw', '人字纹搭毯'],
+        ['rug', '燕麦色羊毛毯'],
       ]
-        .map(([c, n]) => `<div><i class="swatch ${c}"></i><b>${n}</b></div>`)
+        .map(([c, n]) => `<div><img class="swatch" loading="lazy" alt="" src="${assetURL('sample-'+c+'.webp')}"><b>${n}</b></div>`)
         .join('')}</div></section>`
     );
   }

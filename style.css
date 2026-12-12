@@ -987,6 +987,8 @@ blockquote {
   font-size: 14px;
 }
 .swatch {
+  width: 100%;
+  object-fit: cover;
   display: block;
   height: 65px;
   margin-bottom: 8px;
@@ -1665,6 +1667,8 @@ textarea {
     gap: 9px;
   }
   .swatch {
+  width: 100%;
+  object-fit: cover;
     height: 54px;
   }
   .space-grid .panel {
