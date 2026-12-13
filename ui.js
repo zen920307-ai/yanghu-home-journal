@@ -50,6 +50,7 @@
   window.sheet = (title, html) => {
     el('sheet-title').textContent = title;
     el('sheet-body').innerHTML = html;
+    window.enhanceChoices?.();
     if (!el('sheet').open) el('sheet').showModal();
     el('sheet').scrollTop = 0;
     el('sheet-body').scrollTop = 0;
@@ -87,7 +88,7 @@
   window.stageCount = STAGES.reduce((n, s) => n + s.tasks.length, 0);
   window.items = BUDGET_GROUPS.flatMap((g, i) => g.items.map((it) => ({ ...it, group: i })));
   window.itemMap = Object.fromEntries(items.map((i) => [i.id, i]));
-  window.STORE_KEY = 'yanghu-residence-journal-v1';
+  window.STORE_KEY = 'xiangjiang-bay-232-v1';
   window.blank = () => ({ v: 1, cap: 500000, plans: {}, tasks: {}, notes: {}, entries: [] });
   const knownTasks = new Set(STAGES.flatMap((s) => s.tasks.map((t) => t.id))),
     knownRooms = new Set(ROOMS.map((r) => r.id));

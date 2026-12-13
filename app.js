@@ -1,11 +1,11 @@
 window.showHDPlan = (mode, room) => {
   const controls = [
     ['all', '全户'],
-    ['west', '西侧'],
-    ['center', '客餐厨'],
-    ['east', '东侧'],
+    ['west', '主卧'],
+    ['center', '餐厨'],
+    ['east', '客厅'],
   ];
-  const views = { west: '25 138 440 970', center: '287 275 525 838', east: '723 424 523 681' };
+  const views = { west: '190 786 423 413', center: '399 377 775 473', east: '561 789 620 430' };
   sheet(
     mode === 'source' ? '户型原图' : '高清平面图',
     '<div class="hd-controls segments">' +
@@ -83,8 +83,18 @@ window.showHDPlan = (mode, room) => {
       stage = STAGES[next],
       task = stage.tasks.find((t) => !db.tasks[t.id]),
       pct = Math.round((100 * done) / stageCount);
-    return `<section class="hero" style="background-image:url('${assetURL('living-cover.webp')}')"><div class="hero-shade"></div><div class="hero-copy"><div class="hero-kicker"><i></i> YANGHU PARAGON</div><h1>洋湖央玺</h1><div class="hero-meta">Lucien 和拯的家 <i></i> 139 m²</div></div><div class="hero-foot"><span>客厅 · 暖白晚景</span><button class="glass" data-tour="living">${ic('pano', 19)} 客厅全景 <b>360°</b></button></div></section>
-<div class="section-heading"><h2>装修总览</h2><span class="en">PROJECT OVERVIEW</span></div>
+    return `<section class="hero" style="background-image:url('${assetURL('living-cover.webp')}')"><div class="hero-shade"></div><div class="hero-copy"><div class="hero-kicker"><i></i> XIANGJIANG BAY</div><h1>乾道湘江湾</h1><div class="hero-meta">Lucien 和拯的家 <i></i> 232 m²</div></div><div class="hero-foot"><button class="glass" data-photo>看完整设计图</button><button class="glass" data-tour="living">${ic('pano', 19)} 客厅全景 <b>360°</b></button></div></section>
+<div class="bay-tools"><button class="primary" data-page="budget">预算表 · ${yuan(db.cap)}</button><button class="secondary" data-model>旋转 3D 户型</button></div><div class="quick">${BUDGET_GROUPS.slice(
+      0,
+      3,
+    )
+      .map(
+        (g, i) =>
+          `<button data-quick="${i}">${g.name}<b>${yuan(g.items.reduce((n, it) => n + planOf(it.id), 0))}</b></button>`,
+      )
+      .join(
+        '',
+      )}</div><div class="section-heading"><h2>装修总览</h2><span class="en">PROJECT OVERVIEW</span></div>
 <div class="dash-grid"><article class="panel next-panel"><div class="panel-title"><span class="tile-icon">${ic('steps')}</span><h3>装修进度</h3><button class="link-btn" data-page="steps">全部流程 ${ic('chev', 14)}</button></div><div class="stage-line"><h2>${task ? stage.name : '已完成入住清单'}</h2><div class="stage-count">${pct}<small>%</small></div></div>${bar(pct)}<div class="pair micro"><span>已完成 ${done} / ${stageCount} 项</span><span>共 ${STAGES.length} 个阶段</span></div><div class="next-task"><span class="task-symbol">${ic(task ? 'note' : 'check', 18)}</span><div><small>${task ? '下一件事' : '流程已完成'}</small><b>${task ? task.title : '随时回看验收与保修记录'}</b></div><button class="icon-btn" data-page="steps" aria-label="查看当前任务">${ic('chev', 16)}</button></div></article>
 <article class="panel balance"><div class="panel-title"><span class="tile-icon">${ic('budget')}</span><h3>全屋预算</h3><button class="link-btn" data-page="budget">查看账本 ${ic('chev', 14)}</button></div><div class="balance-amount">${yuan(db.cap)}</div><div class="pair micro"><span>已支出 <strong>${yuan(paid)}</strong></span><span>${db.cap - paid >= 0 ? '可用' : '超出'} <strong>${yuan(Math.abs(db.cap - paid))}</strong></span></div>${bar((paid / db.cap) * 100)}<button class="record-btn" data-act="record">${ic('plus', 16)} 记一笔支出</button></article></div>
 <div class="section-heading"><h2>空间档案</h2><span class="en">SPATIAL ARCHIVE</span></div><div class="archive-grid"><button class="room-cover" data-page="space"><div class="mini-plan">${floorPlan('living', 'design', false)}</div><div><h3>全屋户型</h3><small>${ROOMS.length} 个空间 · 点击查看分项预算</small></div>${ic('chev', 18)}</button><button class="room-cover" data-tour="master"><img src="${assetURL('master-cover.webp')}" alt="奶白主卧与床头灯带"><div><h3>主卧全景</h3><small>床头整板 · 隐藏灯带</small></div>${ic('pano', 22)}</button></div>`;
@@ -109,8 +119,8 @@ window.showHDPlan = (mode, room) => {
   }
   function space() {
     return (
-      head('SPATIAL DESIGN', '户型设计', '嘉信-洋湖央玺 · 139 m²') +
-      `<div class="space-grid"><article class="panel plan-panel"><div class="plan-top"><h3>全屋平面</h3><div class="segments">${[
+      head('SPATIAL DESIGN', '户型设计', '乾道湘江湾 · 232 m²') +
+      `<div class="space-grid"><article class="panel plan-panel"><div class="plan-top"><h3><button data-model class="text-btn">旋转 3D</button></h3><div class="segments">${[
         ['design', '高清重绘'],
         ['source', '原图对照'],
       ]
@@ -123,19 +133,8 @@ window.showHDPlan = (mode, room) => {
         )}</div></div><div class="drawing" id="drawing">${floorPlan(currentRoom, planMode, true)}</div><div class="plan-caption"><span>${ic('pin', 15)} 点房间看方案与预算</span><button class="text-btn" data-act="largeplan">${ic('frame', 15)} 高清查看</button></div><label class="select-line">选择空间<select id="room-select">${options(
         ROOMS.map((r) => [r.id, r.name]),
         currentRoom,
-      )}</select></label><p class="fine">墙线与窗位依据完整户型图描绘，可切换原图逐处对照。全景展示装修设计方案，净尺寸、窗台和顶高以现场复尺为准。</p></article><article class="panel room-panel" id="room-details">${roomDetails()}</article></div>
-<section class="material-section"><div class="section-heading"><h2>材料与软装</h2><span class="en">MATERIAL PALETTE</span></div><div class="swatches">${[
-        ['wall', '奶白乳胶漆'],
-        ['tile', '暖灰柔光砖'],
-        ['wood', '局部木饰面'],
-        ['leather', '烟草色皮革'],
-        ['sheer', '暖灰亚麻帘'],
-        ['mohair', '梅子色腰枕'],
-        ['throw', '人字纹搭毯'],
-        ['rug', '燕麦色羊毛毯'],
-      ]
-        .map(([c, n]) => `<div><img class="swatch" loading="lazy" alt="" src="${assetURL('sample-'+c+'.webp')}"><b>${n}</b></div>`)
-        .join('')}</div></section>`
+      )}</select></label><p class="fine">图左实墙设电视，图右、下两侧面江。全景为氛围示意，空间定位以平面和 3D 为准。拆改与外窗需复核结构图和物业条件。</p></article><article class="panel room-panel" id="room-details">${roomDetails()}</article></div>
+<a class="text-btn" href="bay.svg" target="_blank">查看带尺寸的完整平面图</a>`
     );
   }
   function setRoom(id, scroll = true) {
@@ -147,12 +146,12 @@ window.showHDPlan = (mode, room) => {
   function backup() {
     sheet(
       '记录备份',
-      `<p class="sheet-intro">记录保存在当前浏览器。换手机或换浏览器时，先导出备份，再在新设备导入。</p><div class="summary-rows"><div><span>已完成任务</span><b>${doneCount()} 项</b></div><div><span>付款与退款</span><b>${db.entries.length} 笔</b></div><div><span>现场与空间笔记</span><b>${Object.keys(db.notes).length} 条</b></div></div><div class="button-stack"><button class="primary" id="export-json">导出完整备份</button><button class="secondary" id="import-json">从备份恢复</button></div>`,
+      `<p class="sheet-intro"><a href="yanghu/index.html#budget">打开洋湖央玺旧账本</a> · 湘江湾记录保存在当前浏览器。换手机或换浏览器时，先导出备份，再在新设备导入。</p><div class="summary-rows"><div><span>已完成任务</span><b>${doneCount()} 项</b></div><div><span>付款与退款</span><b>${db.entries.length} 笔</b></div><div><span>现场与空间笔记</span><b>${Object.keys(db.notes).length} 条</b></div></div><div class="button-stack"><button class="primary" id="export-json">导出完整备份</button><button class="secondary" id="import-json">从备份恢复</button></div>`,
     );
     el('export-json').onclick = () =>
       download(
-        '洋湖央玺装修手记-' + day() + '.json',
-        JSON.stringify({ project: 'yanghu-lz-139', data: db }, null, 2),
+        '乾道湘江湾装修手记-' + day() + '.json',
+        JSON.stringify({ project: 'xiangjiang-232', data: db }, null, 2),
         'application/json',
       );
     el('import-json').onclick = () => el('restore-file').click();
@@ -163,7 +162,7 @@ window.showHDPlan = (mode, room) => {
     if (!f) return;
     try {
       const v = JSON.parse(await f.text());
-      if (v.project !== 'yanghu-lz-139' || !validData(v.data)) throw Error();
+      if (v.project !== 'xiangjiang-232' || !validData(v.data)) throw Error();
       sheet(
         '恢复这份备份？',
         `<p>备份含 ${v.data.entries.length} 笔付款记录和 ${Object.keys(v.data.notes).length} 条笔记。恢复将覆盖当前浏览器的装修记录。</p><div class="button-stack"><button class="primary" id="restore-confirm">确认恢复</button><button class="secondary" id="restore-cancel">保留当前记录</button></div>`,

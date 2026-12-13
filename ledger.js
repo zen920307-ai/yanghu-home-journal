@@ -61,6 +61,15 @@
       )}</select></div><div id="group-list">${groupRows()}</div>`
     );
   };
+  window.jumpBudget = (index) => {
+    expanded = index;
+    search = '';
+    filter = 'all';
+    go('budget');
+    requestAnimationFrame(() =>
+      document.querySelector('[data-group="' + index + '"]')?.scrollIntoView({ block: 'center' }),
+    );
+  };
   window.bindBudget = () => {
     el('budget-search').oninput = (e) => {
       search = e.target.value;
@@ -88,7 +97,7 @@
   function basis() {
     sheet(
       '预算估算口径',
-      `<p>按 139 m² 毛坯房、三卧三卫和一间开放多功能室编制。初始总额为 50 万元，包含 ${yuan(itemMap.reserve?.plan || 21500)} 机动金。现状外窗暂按保留，电竞主机、屏幕和外设按自带测算。</p><p>区间为本户型整项规划估算，随工程量、选型、运费与安装条件调整。每项明细列出数量或成套范围。共用项目按用途、预估面积或点位分摊至房间。</p><h3>价格参照</h3>${BUDGET_SOURCES.map((s) => `<a class="source-link" href="${escapeText(s.url)}" target="_blank" rel="noreferrer">${escapeText(s.name)}</a>`).join('')}`,
+      `<p>乾道湘江湾 232㎡，全屋 50 万控制预算。按图示干区约 190㎡ 连续铺柔光砖，含三卫、江景窗暂列金、家具电器和机动金。双机位电脑按自带。参考区间为方案估算，待复尺询价。共用项目按涉及房间的图示面积分摊。</p>`,
     );
   }
   function entriesForItem(id) {
